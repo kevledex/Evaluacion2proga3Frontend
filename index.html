@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechEvent - Gestión</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-900 text-slate-200 font-sans min-h-screen p-6">
+    <div class="max-w-6xl mx-auto">
+
+        <header class="mb-8 border-b border-slate-700 pb-4">
+            <h1 class="text-3xl font-bold text-white">TechEvent</h1>
+            <p class="text-sm text-slate-400">Gestión de Eventos y Ponentes</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <div class="md:col-span-1 bg-slate-800 border border-slate-700 p-5 rounded-xl h-fit">
+                <h2 class="text-xl font-bold text-white mb-4">Registrar Evento</h2>
+
+                <div id="form-evento" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Nombre del Evento</label>
+                        <input type="text" id="f-evento-nombre"
+                            class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white focus:outline-none focus:border-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Tipo</label>
+                        <input type="text" id="f-evento-tipo" placeholder="Conferencia, Taller..."
+                            class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white focus:outline-none focus:border-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Fecha</label>
+                        <input type="date" id="f-evento-fecha"
+                            class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white focus:outline-none focus:border-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Capacidad</label>
+                        <input type="number" id="f-evento-capacidad"
+                            class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white focus:outline-none focus:border-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Ponente</label>
+                        <select id="f-evento-ponente"
+                            class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white focus:outline-none focus:border-sky-500">
+                            <option value="">Cargando ponentes...</option>
+                        </select>
+                    </div>
+                    <button onclick="ejecutarAccion()"
+                        class="w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-2 rounded transition-colors text-sm">Guardar
+                        Evento</button>
+                    <p id="form-feedback" class="text-xs font-bold text-center mt-2"></p>
+                </div>
+            </div>
+
+            <div class="md:col-span-2">
+                <h2 class="text-xl font-bold text-white mb-4">Listado de Eventos</h2>
+                <div id="grid-eventos" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
